@@ -14,7 +14,7 @@ publishedUrl: https://devbambu.github.io/blog/moha/technical-decision/plan-date-
 
 ### 📝 시간대가 바뀌어도 꼬이지 않는 계획 날짜·시각 저장 방식
 
-#### 🗓️ <span style="font-weight: normal">2026-11-18 (수)</span>
+#### 🗓️ 2026-11-18 (수)
 
 Moha의 계획 화면은 선택한 날짜의 계획을 보여준다. 날짜 탐색을 구현한 PR 코드 리뷰에서, 기기의 시간대를 바꾸고 앱으로 돌아오면 화면에 표시되는 날짜가 서로 맞지 않는다는 지적을 받았다.
 
