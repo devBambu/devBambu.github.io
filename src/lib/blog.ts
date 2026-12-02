@@ -20,8 +20,9 @@ export function postDate(post: CollectionEntry<'blog'>): Date | undefined {
   return post.data.publishedDate ?? post.data.discussionEndedAt ?? post.data.draftDate ?? undefined;
 }
 
+// publishedDate에 시각이 들어가면서, UTC로 빌드되는 배포 환경에서도 한국 날짜로 표시되도록 시간대를 고정
 export function formatDate(date: Date | undefined): string {
-  return date ? new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }).format(date) : '';
+  return date ? new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Seoul' }).format(date) : '';
 }
 
 export function sortedPosts(posts: CollectionEntry<'blog'>[]): CollectionEntry<'blog'>[] {

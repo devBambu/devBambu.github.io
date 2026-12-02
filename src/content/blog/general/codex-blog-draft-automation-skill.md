@@ -3,7 +3,7 @@ title: "Codex 기술 블로그 초안 자동화: 감지와 작성의 역할 나�
 project: general
 tags: [Codex, Skills, Automation, Markdown]
 draftDate: 2026-12-02
-publishedDate: 2026-12-02
+publishedDate: 2026-12-02T19:35:07+09:00
 status: published
 publishedUrl: https://devbambu.github.io/blog/general/codex-blog-draft-automation-skill/
 ---

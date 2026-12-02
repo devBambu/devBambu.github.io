@@ -5,7 +5,7 @@ type: technical-decision
 tags: [Swift, Foundation, Date, TimeZone, SwiftData]
 discussionStartedAt: 2026-11-18
 discussionEndedAt: 2026-11-18
-publishedDate: 2026-12-02
+publishedDate: 2026-12-02T19:04:05+09:00
 status: published
 publishedUrl: https://devbambu.github.io/blog/moha/technical-decision/plan-date-time-zone-model/
 ---
