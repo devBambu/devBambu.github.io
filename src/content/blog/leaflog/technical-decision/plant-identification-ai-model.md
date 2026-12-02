@@ -5,7 +5,7 @@ type: technical-decision
 tags: [iOS, CoreML, MachineLearning, SwiftPackageManager]
 discussionStartedAt: 2026-03-31
 discussionEndedAt: 2026-03-31
-publishedDate: 2026-03-31
+publishedDate: 2026-03-31T12:00:00+09:00
 status: published
 publishedUrl: https://devbambu.github.io/blog/leaflog/technical-decision/plant-identification-ai-model/
 ---
