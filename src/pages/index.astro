@@ -6,4 +6,4 @@ import { sortedPosts } from '../lib/blog';
 const posts = sortedPosts(await getCollection('blog'));
 ---
 
-<BlogListing title="글 목록" description="개발하면서 내린 결정과 해결한 문제를 기록합니다." posts={posts} current="all" />
+<BlogListing title="글 목록" heading="Bambu의 기술 블로그" description="개발하면서 내린 결정과 해결한 문제를 기록합니다." posts={posts} current="all" />

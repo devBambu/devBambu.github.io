@@ -5,19 +5,21 @@ import { formatDate, postDate, postUrl, projectName, projects, typeNames } from 
 
 interface Props {
   title: string;
+  // 화면 제목만 바꾸고 탭 제목·목록 라벨은 title을 그대로 쓰기 위한 선택 값
+  heading?: string;
   description: string;
   posts: CollectionEntry<'blog'>[];
   current: string;
 }
 
-const { title, description, posts, current } = Astro.props;
+const { title, heading = title, description, posts, current } = Astro.props;
 const isProjectPage = current === 'projects' || projects.some((project) => project.id === current);
 ---
 
 <BaseLayout title={`${title} · devBambu 기술 블로그`}>
   <div class="page-heading">
     {isProjectPage && <a class="back-link" href="/">← 전체 글 목록으로</a>}
-    <h1>{title}</h1>
+    <h1>{heading}</h1>
     <p>{description}</p>
   </div>
 
