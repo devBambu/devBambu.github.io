@@ -6,8 +6,8 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
-    project: z.enum(['moha', 'leaflog', 'whereToFit', 'general']),
-    type: z.enum(['technical-decision', 'troubleshooting', 'improvement']).optional(),
+    project: z.enum(['moha', 'leaflog', 'whereToFit']).nullable(),
+    type: z.enum(['technical-decision', 'troubleshooting', 'improvement', 'technical-notes', 'general']),
     tags: z.array(z.string()).optional(),
     discussionStartedAt: z.coerce.date().nullable().optional(),
     discussionEndedAt: z.coerce.date().nullable().optional(),

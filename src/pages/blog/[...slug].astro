@@ -10,17 +10,16 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const parentUrl = post.data.project === 'general' ? '/general/' : `/projects/${post.data.project}/`;
-const parentName = post.data.project === 'general' ? '자유' : projectName(post.data.project);
+const parentUrl = post.data.type === 'general' ? '/general/' : post.data.type === 'technical-notes' ? '/technical-notes/' : `/projects/${post.data.project}/`;
+const parentName = post.data.type === 'general' ? '자유' : post.data.type === 'technical-notes' ? '기술노트' : projectName(post.data.project);
 ---
 
 <BaseLayout title={`${post.data.title} · devBambu 기술 블로그`}>
   <article class="article-page" id="top">
     <a class="back-link" href={parentUrl}>← {parentName} 글 목록</a>
     <div class="article-meta">
-      <span>{projectName(post.data.project)}</span>
-      <span aria-hidden="true">/</span>
-      <span>{post.data.type ? typeNames[post.data.type] : '일반'}</span>
+      <span>{parentName}</span>
+      {post.data.type !== 'technical-notes' && <><span aria-hidden="true">/</span><span>{typeNames[post.data.type]}</span></>}
       {postDate(post) && <><span aria-hidden="true">/</span><time datetime={postDate(post)?.toISOString()}>{formatDate(postDate(post))}</time></>}
     </div>
     <div class="article-body"><Content /></div>

@@ -39,7 +39,7 @@ const isProjectPage = current === 'projects' || projects.some((project) => proje
       <a class="post-row" href={postUrl(post)}>
         <time datetime={postDate(post)?.toISOString()}>{formatDate(postDate(post))}</time>
         <span class="post-title">{post.data.title}</span>
-        <span class="post-meta">{projectName(post.data.project)}{post.data.type ? ` · ${typeNames[post.data.type]}` : ''}</span>
+        <span class="post-meta">{post.data.project ? `${projectName(post.data.project)} · ${typeNames[post.data.type]}` : post.data.type === 'general' ? '자유' : typeNames[post.data.type]}</span>
       </a>
     )) : <p class="empty-state">아직 공개한 글이 없습니다.</p>}
   </section>

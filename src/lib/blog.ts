@@ -10,9 +10,11 @@ export const typeNames: Record<string, string> = {
   'technical-decision': '의사결정기록',
   troubleshooting: '트러블슈팅',
   improvement: '개선',
+  'technical-notes': '기술노트',
+  general: '일반',
 };
 
-export function projectName(id: string): string {
+export function projectName(id: string | null): string {
   return projects.find((project) => project.id === id)?.name ?? '자유';
 }
 
