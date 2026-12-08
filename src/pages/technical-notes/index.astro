@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import BlogListing from '../../components/BlogListing.astro';
+import { sortedPosts } from '../../lib/blog';
+
+const posts = sortedPosts((await getCollection('blog')).filter((post) => post.data.type === 'technical-notes'));
+---
+
+<BlogListing title="기술노트" description="기술의 개념과 동작 원리, 설계 의도를 학습하고 정리합니다." posts={posts} current="technical-notes" />
