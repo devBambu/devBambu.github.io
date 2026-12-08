@@ -1,11 +1,11 @@
 ---
 title: "SwiftUI @State로 만든 Store의 init은 정말 매번 실행될까"
 project: null
-type: general
+type: technical-notes
 tags: [SwiftUI, Observation, State, MVI]
 publishedDate: 2026-12-02T23:20:12+09:00
 status: published
-publishedUrl: https://devbambu.github.io/blog/general/swiftui-state-store-initialization/
+publishedUrl: https://devbambu.github.io/blog/technical-notes/swiftui-state-store-initialization/
 ---
 
 # SwiftUI @State로 만든 Store의 init은 정말 매번 실행될까
