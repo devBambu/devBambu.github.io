@@ -91,7 +91,6 @@ Actor는 여러 작업의 요청을 받은 순서대로 반드시 실행한다�
 
 Actor 메서드가 `await`에 도달하면 현재 작업은 일시 중단될 수 있다. 그 사이 Actor는 다른 작업을 실행할 수 있다. 첫 작업이 다시 실행될 때는 Actor 내부 상태가 중단 전과 달라져 있을 수 있다. 이처럼 Actor 내부의 비동기 작업이 일시 중단된 동안 다른 작업이 해당 Actor에 진입하여 메서드를 실행할 수 있는 특성을 **재진입성**이라고 한다.
 
-<p align=center><img width="1774" height="887" alt="image" src="https://github.com/user-attachments/assets/1b22f913-4a55-477b-b357-1aa0e4f16a01" /></p>
 
 Task 1은 Actor 상태에 접근해 작업 A를 수행한 뒤 `await`에서 멈춘다. 중단된 동안 Task 2가 같은 Actor에 접근해 상태를 바꿀 수 있다. 이후 Task 1이 재개되어 작업 B를 수행할 때, 작업 A에서 확인했던 상태가 그대로라고 보장할 수 없다.
 
@@ -166,12 +165,12 @@ Swift Package Manager(SPM)를 Xcode에서 사용할 때는 저장소 주소를 �
 
 아래 그림은 RxSwift 패키지의 주요 라이브러리 Product와 Target 관계를 단순화한 자료다.
 
-<img width="1774" height="887" alt="image" src="https://github.com/user-attachments/assets/89f3041d-53a2-4b18-b659-99c34ece1376" />
+<p align=center><img src="/images/technical-notes/wwdc24-swift-tour-actors-packages/figure-1.png" alt="RxSwift Package의 Product와 Target 구조" style="max-width: 100%; height: auto;" /></p>
 
 
 Package의 RxSwift는 XCode에서 설치하는 패키지의 이름을 의미한다.
 
-<img width="1081" height="605" alt="image" src="https://github.com/user-attachments/assets/098e10bf-d73e-4623-9a92-1b322adc4da8" />
+<p align=center><img src="/images/technical-notes/wwdc24-swift-tour-actors-packages/figure-2.png" alt="Xcode의 Swift Package 추가 화면" style="max-width: 100%; height: auto;" /></p>
 
 
 ### Product 선택과 의존성
@@ -180,7 +179,7 @@ Package는 여러 Product를 제공할 수 있고, 사용자는 앱에서 필요
 
 XCode에서 패키지 설치 단계에서 설피할 Products를 선택한다.
 
-<img width="1084" height="607" alt="image" src="https://github.com/user-attachments/assets/ed2eb170-fea1-46e7-89a1-f7bf1da79491" />
+<p align=center><img src="/images/technical-notes/wwdc24-swift-tour-actors-packages/figure-3.png" alt="Xcode에서 RxSwift Package Product를 선택하는 화면" style="max-width: 100%; height: auto;" /></p>
 
 패키지 내부 의존성은 Target이 다른 Target을 의존하도록 정의한다. 외부 패키지의 기능을 사용해야 할 때는 Target이 외부 Package의 Product에 의존하도록 선언한다. 선택한 Product를 빌드하는 데 다른 Target이나 외부 Product가 필요하면, SPM은 선언된 의존성 그래프를 따라 필요한 요소를 가져오고 빌드한다. 따라서 Product 하나를 사용하기 위해 그 빌드에 필요한 모든 간접 의존 Product를 사용자가 일일이 선택할 필요는 없다.
 
