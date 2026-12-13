@@ -92,6 +92,8 @@ Actor는 여러 작업의 요청을 받은 순서대로 반드시 실행한다�
 Actor 메서드가 `await`에 도달하면 현재 작업은 일시 중단될 수 있다. 그 사이 Actor는 다른 작업을 실행할 수 있다. 첫 작업이 다시 실행될 때는 Actor 내부 상태가 중단 전과 달라져 있을 수 있다. 이처럼 Actor 내부의 비동기 작업이 일시 중단된 동안 다른 작업이 해당 Actor에 진입하여 메서드를 실행할 수 있는 특성을 **재진입성**이라고 한다.
 
 
+<p align=center><img src="/images/technical-notes/wwdc24-swift-tour-actors-packages/actor-reentrancy.png" alt="await에서 Task 1이 중단된 동안 Task 2가 Actor 상태를 바꾸는 과정" style="max-width: 100%; height: auto;" /></p>
+
 Task 1은 Actor 상태에 접근해 작업 A를 수행한 뒤 `await`에서 멈춘다. 중단된 동안 Task 2가 같은 Actor에 접근해 상태를 바꿀 수 있다. 이후 Task 1이 재개되어 작업 B를 수행할 때, 작업 A에서 확인했던 상태가 그대로라고 보장할 수 없다.
 
 따라서 데이터 레이스가 없어도 논리적인 경쟁 상태(Race Condition)는 생길 수 있다. 예를 들어 `await` 앞에서 어떤 값이 특정 조건이라고 확인한 뒤, `await` 뒤에서 그 값이 여전히 같은 조건이라고 가정하면 중단 중 발생한 변경을 놓칠 수 있다.
